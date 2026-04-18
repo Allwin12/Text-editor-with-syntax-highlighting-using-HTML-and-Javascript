@@ -191,6 +191,16 @@ function initializeEditor() {
 			
 			var shareURL = generateShareURL();
 			
+			// 显示分享链接容器
+			$('#share-url-container').show();
+			$('#share-url-input').val(shareURL);
+		});
+		
+		// 复制链接按钮
+		$("#copy-url-btn").click(function() {
+			var shareURL = $('#share-url-input').val();
+			if (!shareURL) return;
+			
 			// 创建一个临时输入框来复制 URL
 			var tempInput = document.createElement('input');
 			tempInput.value = shareURL;
@@ -199,16 +209,39 @@ function initializeEditor() {
 			document.execCommand('copy');
 			document.body.removeChild(tempInput);
 			
-			alert('分享链接已复制到剪贴板:\n' + shareURL);
+			// 提示用户
+			var originalText = $('#copy-url-btn').text();
+			$('#copy-url-btn').text('已复制!');
+			setTimeout(function() {
+				$('#copy-url-btn').text(originalText);
+			}, 2000);
+		});
+		
+		// 导出链接按钮
+		$("#export-url-btn").click(function() {
+			var shareURL = $('#share-url-input').val();
+			if (!shareURL) return;
+			
+			// 创建一个包含 URL 的文本文件
+			var blob = new Blob([shareURL], { type: 'text/plain' });
+			var url = window.URL.createObjectURL(blob);
+			var a = document.createElement('a');
+			a.href = url;
+			a.download = 'editor-share-url.txt';
+			document.body.appendChild(a);
+			a.click();
+			document.body.removeChild(a);
+			window.URL.revokeObjectURL(url);
 		});
 
-		loadDiffSample();
+		// 移除 diff 编辑器功能，因为相关的示例文件 URL 已失效且页面中没有对应元素
+		// loadDiffSample();
 
-		$('#inline-diff-checkbox').change(function () {
-			diffEditor.updateOptions({
-				renderSideBySide: !$(this).is(':checked')
-			});
-		});
+		// $('#inline-diff-checkbox').change(function () {
+		// 	diffEditor.updateOptions({
+		// 		renderSideBySide: !$(this).is(':checked')
+		// 	});
+		// });
 	});
 
 	window.onresize = function () {
