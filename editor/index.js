@@ -292,6 +292,8 @@ function loadCodeWithMode(modeId, code) {
 		$('#editor').empty();
 		editor = monaco.editor.create(document.getElementById('editor'), {
 			model: null,
+			automaticLayout: true,
+			scrollBeyondLastLine: false,
 		});
 		setupAutoSave();
 	}
