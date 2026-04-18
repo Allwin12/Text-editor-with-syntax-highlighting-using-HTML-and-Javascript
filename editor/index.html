@@ -3,12 +3,11 @@
 	<link rel="stylesheet" href="https://microsoft.github.io/monaco-editor/lib/bootstrap-cosmo.css">
 	<link rel="stylesheet" href="https://microsoft.github.io/monaco-editor/lib/bootstrap-responsive.min.css">
 	<link rel="stylesheet" href="https://microsoft.github.io/monaco-editor/index/index.css">
+	<link rel="stylesheet" href="https://microsoft.github.io/monaco-editor/node_modules/monaco-editor/min/vs/editor/editor.main.css">
+    <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
 	<script src="https://microsoft.github.io/monaco-editor/lib/bootstrap.min.js"></script>
-    <script src="https://microsoft.github.io/monaco-editor/lib/jquery-1.9.1.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.11/js/bootstrap-select.min.js"></script>
 	<script src="https://microsoft.github.io/monaco-editor/node_modules/monaco-editor/min/vs/loader.js"></script>
-	<script src="https://microsoft.github.io/monaco-editor/node_modules/monaco-editor/min/vs/editor/editor.main.css"></script>
-    <script src="https://requirejs.org/docs/release/2.3.6/minified/require.js"></script>
     <script src="index.js"></script>
 </head>
 <body>
@@ -29,6 +28,11 @@
 								<option>Visual Studio Dark</option>
 								<option>High Contrast Dark</option>
 							</select>
+						</div>
+						<div class="span4">
+							<label class="control-label">Actions</label>
+							<button id="format-btn" class="btn btn-primary">Format Code</button>
+							<button id="share-btn" class="btn btn-success">Share</button>
 						</div>
 					</div>
 					<div class="editor-frame">
